@@ -1,0 +1,75 @@
+# Navigate to backend folder
+cd backend
+
+# Initialize git (if not already done)
+git init
+
+# Add files
+git add .
+
+# Commit
+git commit -m "Prepare backend for deployment"
+
+# Create a new repository on GitHub named "taskmagic-backend"
+
+# Add remote
+git remote add origin https://github.com/syeda-nimra0/To-do-app-Backend.git
+
+# Push
+git branch -M main
+git push -u origin main
+```
+
+### Step 3: Deploy on Render
+
+1. Go to [Render.com](https://render.com/)
+2. Sign up with GitHub
+3. Click **"New +"** → **"Web Service"**
+4. Connect your **taskmagic-backend** repository
+5. Configure:
+   - **Name**: `taskmagic-api`
+   - **Environment**: `Node`
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+   - **Plan**: `Free`
+
+6. Click **"Advanced"** and add Environment Variables:
+```
+   NODE_ENV=production
+   MONGO_URI=mongodb+srv://taskmagic-admin:YOUR_PASSWORD@taskmagiccluster.xxxxx.mongodb.net/todo-app?retryWrites=true&w=majority
+   JWT_SECRET=your_super_secret_jwt_key_change_this_in_production_2024_xyz_random
+   FRONTEND_URL=https://your-app-name.netlify.app
+```
+   (You'll update FRONTEND_URL after deploying frontend)
+
+7. Click **"Create Web Service"**
+
+8. Wait for deployment (5-10 minutes)
+
+9. **COPY YOUR BACKEND URL**: 
+   - Example: `https://taskmagic-api.onrender.com`
+
+---
+
+## Option B: Deploy to Railway (Alternative - Also Free)
+
+### Step 1: Same preparation as Render
+
+### Step 2: Deploy on Railway
+
+1. Go to [Railway.app](https://railway.app/)
+2. Sign up with GitHub
+3. Click **"New Project"**
+4. Select **"Deploy from GitHub repo"**
+5. Choose your **taskmagic-backend** repository
+6. Railway will auto-detect Node.js
+
+7. Add Environment Variables:
+   - Click on your service
+   - Go to **"Variables"** tab
+   - Add:
+```
+     NODE_ENV=production
+     MONGO_URI=your_mongodb_atlas_connection_string
+     JWT_SECRET=your_secret_key
+     FRONTEND_URL=https://your-app-name.netlify.app
